@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>Cartas Pokémon à venda</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='1' width='10' height='14' rx='1.5' fill='%231d5fc2'/><rect x='5' y='3' width='6' height='5' fill='%23ffd147'/></svg>">
+<style>
+  :root { --tinta:#1a1f2b; --apoio:#596274; --linha:#dfe3ea; --fundo:#f3f5f8; --papel:#fff; --azul:#1d5fc2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14.5px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif; color:var(--tinta); background:var(--fundo); }
+  .miolo { max-width:1760px; margin:0 auto; padding:0 16px; }
+  header { background:#161a24; color:#fff; padding:20px 0 0; }
+  h1 { margin:0 0 12px; font-size:24px; }
+  button,select,input { font:inherit; color:inherit; }
+  a { color:var(--azul); }
+  :focus-visible { outline:2px solid var(--azul); outline-offset:2px; }
+  #idiomas { display:flex; gap:2px; overflow-x:auto; min-height:8px; }
+  #idiomas button { flex:none; height:40px; padding:0 14px; border:0; border-radius:7px 7px 0 0; background:none; color:#c3cad8; cursor:pointer; }
+  #idiomas button[aria-pressed=true] { background:var(--fundo); color:var(--tinta); font-weight:600; } #idiomas small { margin-left:4px; opacity:.75; }
+  #idiomas button:focus-visible { outline-color:#ffd147; outline-offset:-3px; }
+  .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 0 10px; }
+  .filtros input, .filtros select { height:42px; border:1px solid #c5ccd8; border-radius:7px; background:var(--papel); padding:0 11px; }
+  .filtros input { flex:1 1 230px; min-width:0; } .filtros select { flex:0 1 220px; min-width:0; }
+  .eras { display:flex; } .eras button { height:42px; padding:0 14px; border:1px solid #c5ccd8; margin-left:-1px; background:var(--papel); cursor:pointer; white-space:nowrap; } .eras button:first-child { border-radius:7px 0 0 7px; margin-left:0; } .eras button:last-child { border-radius:0 7px 7px 0; }
+  .eras button[aria-pressed=true] { background:var(--tinta); border-color:var(--tinta); color:#fff; } .eras small { margin-left:4px; opacity:.75; }
+  .corpo.comFoto { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:12px; align-items:start; }
+  #painel { position:sticky; top:12px; background:#161a24; color:#fff; border-radius:12px; overflow:hidden; } #painel button { display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; }
+  #painel img { display:block; width:100%; height:clamp(220px, calc(100vh - 375px), 460px); object-fit:contain; } #painel div { padding:10px 14px 14px; } #painel b { font-size:18px; display:block; } #painel span { color:#c3cad8; }
+  tbody tr.atual { background:#dfeafb; } .comFoto tbody tr { cursor:pointer; }
+  #contagem { color:var(--apoio); margin:0 0 8px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; background:var(--papel); border:1px solid var(--linha); margin-bottom:40px; }
+  th,td { padding:8px 7px; text-align:left; border-bottom:1px solid var(--linha); overflow-wrap:break-word; }
+  thead th { scroll-margin-top:0; } tbody tr { scroll-margin-top:42px; }
+  th { position:sticky; top:0; z-index:1; background:#e9edf4; font-size:13px; }
+  th button { display:inline-flex; align-items:center; gap:4px; padding:0; border:0; background:none; font-weight:inherit; text-align:inherit; cursor:pointer; } th button::after { content:"↕"; opacity:.4; } th[aria-sort=ascending] button::after { content:"↑"; opacity:1; } th[aria-sort=descending] button::after { content:"↓"; opacity:1; }
+  .comprar { display:flex; align-items:center; justify-content:center; height:46px; background:#17803d; color:#fff; font-weight:600; text-decoration:none; } .comprar:hover { background:#126a32; } #painel .comprar { margin:0 14px 14px; border-radius:8px; } .comprar[hidden] { display:none; }
+  .filtros #ordem { display:none; }
+  thead th { white-space:nowrap; } thead .grupo { text-align:center; height:28px; padding:0 7px; border-bottom:0; } thead .sub { top:28px; padding-top:2px; } .inicio { border-left:1px solid #cfd6e2; }
+  tbody td { white-space:nowrap; } tbody td.livre { white-space:normal; } td abbr { text-decoration:none; }
+  tbody tr:hover { background:#f0f5fd; }
+  .nome { font-weight:600; min-width:110px; } .curto { white-space:nowrap; } .preco { text-align:right; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; } .consulte { font-weight:400; color:var(--apoio); }
+  .foto { width:56px; } .foto button { padding:0; border:0; background:none; cursor:zoom-in; display:block; } .foto img { width:44px; height:61px; object-fit:cover; border-radius:4px; background:#e3e7ee; display:block; }
+  #vazio { padding:40px 0; color:var(--apoio); }
+  dialog { border:0; border-radius:12px; padding:0; background:#161a24; color:#fff; max-width:94vw; } dialog::backdrop { background:#0c0f16d9; }
+  dialog img { display:block; max-width:94vw; max-height:calc(100vh - 150px); margin:0 auto; } dialog button { display:block; width:100%; height:46px; border:0; background:var(--azul); color:#fff; font-weight:600; cursor:pointer; }
+  @media (max-width:1520px) { table { font-size:13.5px; } th { font-size:12.5px; } th,td { padding:8px 3px; } .corpo.comFoto { grid-template-columns:minmax(0,1fr) 250px; } }
+  @media (max-width:1345px) { .corpo.comFoto { display:block; } #painel { display:none; } tbody tr.atual { background:none; } }
+  @media (max-width:1070px) {
+    .filtros #ordem { display:block; } thead { display:none; } table,tbody { display:block; }
+    tr { display:flex; flex-wrap:wrap; gap:2px 14px; padding:11px 12px; border-bottom:1px solid var(--linha); position:relative; }
+    td { padding:0; border:0; color:var(--apoio); } td.vazia { display:none; }
+    td.nome { flex:1 0 100%; color:var(--tinta); font-size:16px; } td.preco { color:var(--tinta); font-size:16px; }
+    td.link a { display:inline-block; padding:7px 0; } td.foto { width:76px; position:absolute; right:12px; top:11px; } .foto img { width:76px; height:106px; } tr.comFoto { padding-right:102px; min-height:128px; align-content:flex-start; }
+    .eras { flex:1 0 100%; } .eras button { flex:1; padding:0 6px; }
+    td[data-rotulo]::before { content:attr(data-rotulo) ": "; }
+  }
+</style>
+</head>
+<body>
+<header><div class="miolo"><h1>Cartas Pokémon à venda</h1><nav id="idiomas" aria-label="Idiomas"></nav></div></header>
+<main class="miolo">
+  <div class="filtros"><div class="eras" id="eras" role="group" aria-label="Época"><button data-era="">Todas<small></small></button><button data-era="v">Vintage<small></small></button><button data-era="m">Modernas<small></small></button></div><input type="search" id="busca" placeholder="Buscar" aria-label="Buscar"><select id="colecao" aria-label="Coleção"></select><select id="ordem" aria-label="Ordem"></select></div>
+  <p id="contagem" role="status"></p>
+  <div class="corpo"><table><thead></thead><tbody></tbody></table>
+  <aside id="painel" hidden><button aria-label="Ampliar a foto"><img alt=""></button><div><b></b><span></span></div><a class="comprar" target="_blank" rel="noopener">Comprar pelo WhatsApp</a></aside></div>
+  <p id="vazio" hidden>Nenhuma carta encontrada. Tente outro nome ou outro idioma.</p>
+</main>
+<dialog id="ampliada"><img alt=""><a class="comprar" target="_blank" rel="noopener">Comprar pelo WhatsApp</a><button>Fechar</button></dialog>
+<script src="dados.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const { colunas, foto: temFoto, whatsapp, cartas } = window.SITE;
+const CONDICOES = { NM: 'Quase nova', SP: 'Pouco jogada', MP: 'Moderadamente jogada', HP: 'Muito jogada' };
+const TITULOS = { 'Condição estimada': 'Condição', 'Preço de venda (R$)': 'Preço', 'Preço Liga (R$)': 'Preço Liga', 'Preço MyP (R$)': 'Preço MyP', 'Link Liga': 'Link Liga', 'Fonte Liga (MatchTCG)': 'Fonte Liga', 'Link MyP': 'Link MyP' };
+const TEXTO_LINK = { 'Link Liga': 'Liga', 'Fonte Liga (MatchTCG)': 'MatchTCG', 'Link MyP': 'MyP' };
+const REFERENCIA = ['Preço Liga (R$)', 'Fonte Liga (MatchTCG)', 'Link Liga', 'Preço MyP (R$)', 'Link MyP']; // ficam juntas, sob o título "Preços de Referência"
+const VENDA = colunas.indexOf('Preço de venda (R$)'), NOME = colunas.indexOf('Nome'), IDIOMA = colunas.indexOf('Idioma'), COLECAO = colunas.indexOf('Coleção');
+// Contador de visitas (GoatCounter, sem cookies). Só no site publicado: a prévia no computador do dono não conta.
+if (!['127.0.0.1', 'localhost', ''].includes(location.hostname)) {
+  const c = document.createElement('script'); c.async = true; c.src = 'https://gc.zgo.at/count.js'; c.dataset.goatcounter = 'https://cartas-a-venda.goatcounter.com/count'; document.head.append(c);
+}
+const registrados = new Set(); // cada ação conta uma vez por carta em cada visita
+function registrar(acao, k) {
+  const nome = `${acao}: ${[k.v[NOME], k.v[colunas.indexOf('Número')], k.v[IDIOMA]].filter(Boolean).join(' ')}`;
+  if (!window.goatcounter?.count || registrados.has(nome)) return;
+  registrados.add(nome); window.goatcounter.count({ path: nome, title: nome, event: true });
+}
+let idioma = '', era = '', lista = [], atual = null;
+const limpo = (s) => s.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase();
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const titulo = (n) => TITULOS[n] || n;
+const ehLink = (n) => n.startsWith('Link ') || n.startsWith('Fonte ');
+const ehPreco = (n) => n.includes('(R$)');
+const ordenar = (a, b) => a.localeCompare(b, 'pt-BR');
+const comTexto = colunas.map((n, i) => (ehLink(n) ? -1 : i)).filter((i) => i >= 0);
+
+if (IDIOMA >= 0) {
+  const total = {}; for (const k of cartas) total[k.v[IDIOMA]] = (total[k.v[IDIOMA]] || 0) + 1;
+  $('idiomas').innerHTML = ['', ...Object.keys(total).sort((a, b) => total[b] - total[a] || ordenar(a, b))].map((n) => `<button data-idioma="${esc(n)}">${esc(n || 'Todas')}<small></small></button>`).join('');
+}
+$('colecao').hidden = COLECAO < 0;
+// Ordenação: clique no título da coluna; no celular, onde não há títulos, pela lista.
+let ordem = { c: NOME, d: 1 };
+const sentidos = (n) => (ehPreco(n) ? ['menor primeiro', 'maior primeiro'] : n === 'Número' ? ['crescente', 'decrescente'] : n === 'Condição estimada' ? ['melhor primeiro', 'pior primeiro'] : ['A a Z', 'Z a A']);
+$('ordem').innerHTML = colunas.map((n, i) => (ehLink(n) ? '' : sentidos(n).map((s, j) => `<option value="${i},${j ? -1 : 1}">${esc(titulo(n))}: ${s}</option>`).join(''))).join('');
+const chave = (v, n) => (ehPreco(n) ? Number(v.replace(',', '.')) : n === 'Condição estimada' ? Object.keys(CONDICOES).indexOf(v) : v);
+function comparar(a, b) {
+  const n = colunas[ordem.c], x = a.v[ordem.c], y = b.v[ordem.c];
+  if (!x !== !y) return x ? -1 : 1; // vazios sempre no fim
+  const p = chave(x, n), q = chave(y, n), r = typeof p === 'number' ? p - q : p.localeCompare(q, 'pt-BR', { numeric: true });
+  return r * ordem.d || ordenar(a.v[NOME], b.v[NOME]);
+}
+function ordenarPor(c, d) {
+  ordem = { c, d }; $('ordem').value = `${c},${d}`;
+  document.querySelectorAll('th[data-c]').forEach((t) => { if (Number(t.dataset.c) === c) t.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending'); else t.removeAttribute('aria-sort'); });
+  mostrar();
+}
+const grupo = colunas.filter((n) => REFERENCIA.includes(n));
+const topo = (n, extra, classe) => `<th${extra} class="${classe}${ehPreco(n) ? ' preco' : ''}"${ehLink(n) ? '' : ` data-c="${colunas.indexOf(n)}"`}>${ehLink(n) ? esc(titulo(n)) : `<button title="Ordenar">${esc(titulo(n))}</button>`}</th>`;
+document.querySelector('thead').innerHTML = '<tr>' + (temFoto ? '<th rowspan="2">Foto</th>' : '') + colunas.filter((n) => !grupo.includes(n)).map((n) => topo(n, ' rowspan="2"', '')).join('') + (grupo.length ? `<th class="grupo inicio" colspan="${grupo.length}">Preços de Referência</th>` : '') + '</tr><tr>' + grupo.map((n, i) => topo(n, '', i ? 'sub' : 'sub inicio')).join('') + '</tr>';
+
+function colecoes() {
+  if (COLECAO < 0) return;
+  const antes = $('colecao').value, nomes = [...new Set(cartas.filter((k) => (!era || k.e === era) && (!idioma || k.v[IDIOMA] === idioma)).map((k) => k.v[COLECAO]))].sort(ordenar);
+  $('colecao').innerHTML = '<option value="">Todas as coleções</option>' + nomes.map((n) => `<option>${esc(n)}</option>`).join('');
+  $('colecao').value = nomes.includes(antes) ? antes : '';
+}
+function celula(n, v) {
+  const longo = v.length > (n === 'Coleção' ? 25 : 17) ? ' livre' : ''; // só texto longo pode quebrar linha
+  if (n === 'Nome') return `<td class="nome${longo}">${esc(v)}</td>`;
+  if (ehLink(n)) return `<td class="link${v ? '' : ' vazia'}">${/^https:\/\//.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(TEXTO_LINK[n] || titulo(n))}</a>` : ''}</td>`;
+  if (ehPreco(n)) {
+    if (!v) return n === colunas[VENDA] ? '<td class="preco consulte">Consulte</td>' : '<td class="preco vazia"></td>';
+    return `<td class="preco"${n === colunas[VENDA] ? '' : ` data-rotulo="${esc(titulo(n).replace('Preço', 'Referência'))}"`}>R$ ${esc(v.replace(/\B(?=(\d{3})+,)/g, '.'))}</td>`;
+  }
+  return `<td class="${v ? '' : 'vazia'}${longo}">${n === 'Condição estimada' && CONDICOES[v] ? `<abbr title="${CONDICOES[v]}">${esc(v)}</abbr>` : esc(v)}</td>`;
+}
+function mostrar() {
+  const termos = limpo($('busca').value).split(/\s+/).filter(Boolean);
+  const achadas = cartas.filter((k) => { const t = limpo(comTexto.map((i) => k.v[i]).join(' ')); return termos.every((x) => t.includes(x)) && (COLECAO < 0 || !$('colecao').value || k.v[COLECAO] === $('colecao').value); });
+  document.querySelectorAll('#idiomas button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.idioma === idioma);
+    b.lastElementChild.textContent = achadas.filter((k) => (!era || k.e === era) && (!b.dataset.idioma || k.v[IDIOMA] === b.dataset.idioma)).length;
+  });
+  const noIdioma = achadas.filter((k) => !idioma || k.v[IDIOMA] === idioma);
+  document.querySelectorAll('#eras button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.era === era);
+    b.lastElementChild.textContent = noIdioma.filter((k) => !b.dataset.era || k.e === b.dataset.era).length;
+  });
+  lista = noIdioma.filter((k) => !era || k.e === era).sort(comparar);
+  $('contagem').textContent = lista.length === 1 ? '1 carta' : `${lista.length} cartas`;
+  document.querySelector('table').hidden = !lista.length; $('vazio').hidden = !!lista.length;
+  document.querySelector('tbody').innerHTML = lista.map((k) => `<tr${temFoto ? ' class="comFoto"' : ''}>` + (temFoto ? `<td class="foto"><button data-foto="${esc(k.f)}" aria-label="Ampliar ${esc(k.v[NOME])}"><img loading="lazy" src="fotos/${encodeURIComponent(k.f)}" alt=""></button></td>` : '') + k.v.map((v, i) => celula(colunas[i], v)).join('') + '</tr>').join('');
+  escolher(lista.includes(atual) ? lista.indexOf(atual) : 0);
+}
+// A foto grande acompanha a linha: mouse, toque ou setas do teclado.
+function escolher(i, rolar) {
+  if (!temFoto) return;
+  const linhas = document.querySelector('tbody').rows, k = lista[i];
+  $('painel').hidden = !k; if (!k) { atual = null; return; }
+  document.querySelector('tr.atual')?.classList.remove('atual');
+  atual = k; linhas[i].classList.add('atual'); if (rolar) linhas[i].scrollIntoView({ block: 'nearest' });
+  const p = $('painel'), dado = (n) => k.v[colunas.indexOf(n)];
+  p.querySelector('img').src = 'fotos/' + encodeURIComponent(k.f); p.querySelector('b').textContent = [k.v[NOME], dado('Número')].filter(Boolean).join(' ');
+  p.querySelector('span').textContent = [dado('Coleção'), dado('Variante'), CONDICOES[dado('Condição estimada')]].filter(Boolean).join(' · ');
+  comprar(p, k);
+}
+// Botão de compra: abre a conversa com a carta já descrita e o link da foto, que identifica o exemplar.
+function comprar(lugar, k) {
+  const b = lugar.querySelector('.comprar'), dado = (n) => k.v[colunas.indexOf(n)], c = dado('Condição estimada');
+  b.hidden = !whatsapp;
+  const carta = [[k.v[NOME], dado('Número')].filter(Boolean).join(' '), dado('Idioma'), dado('Coleção'), dado('Variante'), CONDICOES[c] ? `${CONDICOES[c]} (${c})` : c].filter(Boolean).join(' · ');
+  b.href = `https://wa.me/${whatsapp}?text=` + encodeURIComponent(`Olá! Quero comprar esta carta:\n${carta}\nFoto: ${new URL('fotos/' + encodeURIComponent(k.f), location.href)}`);
+  b.onclick = () => registrar('comprar', k);
+}
+function ampliar(k) { comprar($('ampliada'), k); registrar('ampliou', k); $('ampliada').firstElementChild.src = 'fotos/' + encodeURIComponent(k.f); $('ampliada').showModal(); }
+document.querySelector('tbody').addEventListener('mouseover', (e) => { const tr = e.target.closest('tr'); if (tr && lista[tr.sectionRowIndex] !== atual) escolher(tr.sectionRowIndex); });
+addEventListener('keydown', (e) => {
+  const passo = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!passo || !atual || e.target.closest('select, dialog')) return;
+  e.preventDefault(); escolher(Math.min(lista.length - 1, Math.max(0, lista.indexOf(atual) + passo)), true);
+});
+$('painel').querySelector('button').onclick = () => ampliar(atual);
+$('eras').onclick = (e) => { const b = e.target.closest('button'); if (b) { era = b.dataset.era; colecoes(); mostrar(); } };
+document.querySelector('.corpo').classList.toggle('comFoto', temFoto);
+$('idiomas').onclick = (e) => { const b = e.target.closest('button'); if (b) { idioma = b.dataset.idioma; colecoes(); mostrar(); } };
+document.querySelector('tbody').onclick = (e) => { const tr = e.target.closest('tr'), link = e.target.closest('a'); if (tr && link) registrar('link ' + link.textContent, lista[tr.sectionRowIndex]); if (!temFoto || !tr || link) return; escolher(tr.sectionRowIndex); if (e.target.closest('[data-foto]') || getComputedStyle($('painel')).display === 'none') ampliar(atual); }; // em tela estreita não há painel: tocar na carta abre a foto com o botão
+document.querySelector('thead').onclick = (e) => { const t = e.target.closest('button')?.parentElement; if (t) { const c = Number(t.dataset.c); ordenarPor(c, ordem.c === c ? -ordem.d : 1); } };
+$('ampliada').onclick = () => $('ampliada').close();
+$('busca').oninput = mostrar; $('colecao').onchange = mostrar; $('ordem').onchange = () => ordenarPor(...$('ordem').value.split(',').map(Number));
+colecoes(); ordenarPor(NOME, 1);
+</script>
+</body>
+</html>
